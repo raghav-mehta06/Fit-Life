@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLife | Premium Fitness Challenge</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+
+
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">FIT<span>LIFE</span></a>
+            
+            <div class="nav-links" id="nav-links">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="#dashboard" class="nav-link">Dashboard</a>
+                <a href="#challenges" class="nav-link">Challenges</a>
+                <a href="#library" class="nav-link">Library</a>
+                <a href="#shop" class="nav-link">Shop</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="auth-wrapper" id="auth-wrapper">
+                    <button id="login-btn" class="btn primary-btn">Login</button>
+                    <div id="user-profile" class="user-profile hidden">
+                        <img src="https://ui-avatars.com/api/?name=User&background=39FF14&color=000" alt="User" id="user-avatar">
+                        <span id="user-name-display">User</span>
+                        <div class="dropdown-menu">
+                            <a href="#dashboard"><i class="fas fa-user"></i> Profile</a>
+                            <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+                <button class="hamburger" id="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Auth Modal -->
+    <div class="modal-overlay hidden" id="auth-modal">
+        <div class="modal-content glass-card">
+            <button class="close-modal" id="close-auth"><i class="fas fa-times"></i></button>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-target="login-form">Login</button>
+                <button class="auth-tab" data-target="signup-form">Sign Up</button>
+            </div>
+
+            <form id="login-form" class="auth-form active">
+                <h3>Welcome Back!</h3>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="login-email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn primary-btn full-width">Login</button>
+            </form>
+
+            <form id="signup-form" class="auth-form hidden">
+                <h3>Create Account</h3>
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="signup-name" placeholder="Full Name" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="signup-email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="signup-password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn primary-btn full-width">Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Transform Your <span class="highlight">Body</span></h1>
+            <h2>Achieve your <span class="highlight">Fitness Goals</span></h2>
+            <p class="hero-desc">Join the ultimate fitness challenge. Track workouts, monitor nutrition, and crush your goals with our premium platform.</p>
+            <div class="hero-buttons">
+                <a href="#challenges" class="btn primary-btn glow-btn">Start Journey</a>
+                <a href="#library" class="btn secondary-btn">View Exercises</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Quote Section -->
+    <section id="quotes" class="quote-section">
+        <div class="container">
+            <div class="quote-card glass-card">
+                <i class="fas fa-quote-left quote-icon"></i>
+                <p id="daily-quote" class="quote-text">Loading inspiration...</p>
+                <p id="quote-author" class="quote-author">-</p>
+                <button id="new-quote-btn" class="icon-btn"><i class="fas fa-sync-alt"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fitness Dashboard (Requires Login) -->
+    <section id="dashboard" class="dashboard-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Your <span class="highlight">Dashboard</span></h2>
+                <p>Track your daily progress and statistics.</p>
+            </div>
+            
+            <div class="dashboard-grid requires-auth">
+                <div class="auth-overlay">
+                    <p>Please login to view your dashboard</p>
+                    <button class="btn primary-btn login-prompt-btn">Login Now</button>
+                </div>
+
+                <div class="dash-card glass-card stat-card">
+                    <div class="stat-icon calories"><i class="fas fa-fire"></i></div>
+                    <div class="stat-info">
+                        <h3>Calories Burned</h3>
+                        <div class="stat-value"><span id="cal-burned" class="counter" data-target="0">0</span> kcal</div>
+                        <div class="progress-bar-bg"><div class="progress-bar-fill cal-fill" id="cal-progress"></div></div>
+                    </div>
+                </div>
+
+                <div class="dash-card glass-card stat-card">
+                    <div class="stat-icon steps"><i class="fas fa-shoe-prints"></i></div>
+                    <div class="stat-info">
+                        <h3>Daily Steps</h3>
+                        <div class="stat-value"><span id="steps-taken" class="counter" data-target="0">0</span> / 10000</div>
+                        <div class="progress-bar-bg"><div class="progress-bar-fill steps-fill" id="steps-progress"></div></div>
+                    </div>
+                </div>
+
+                <div class="dash-card glass-card stat-card">
+                    <div class="stat-icon streak"><i class="fas fa-bolt"></i></div>
+                    <div class="stat-info">
+                        <h3>Workout Streak</h3>
+                        <div class="stat-value"><span id="workout-streak">0</span> Days</div>
+                        <p class="stat-sub">Keep it up!</p>
+                    </div>
+                </div>
+
+                <div class="dash-card glass-card chart-card">
+                    <h3>Weekly Activity</h3>
+                    <div class="simple-chart" id="activity-chart">
+                        <!-- Chart generated via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BMI & Water Tracker Split Section -->
+    <section class="split-section section-padding">
+        <div class="container split-grid">
+            
+            <!-- BMI Calculator -->
+            <div class="bmi-calculator glass-card">
+                <h2>BMI <span class="highlight">Calculator</span></h2>
+                <form id="bmi-form">
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Height (cm)</label>
+                            <input type="number" id="bmi-height" required min="50" max="300" placeholder="175">
+                        </div>
+                        <div class="input-group">
+                            <label>Weight (kg)</label>
+                            <input type="number" id="bmi-weight" required min="10" max="500" placeholder="70">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn primary-btn full-width">Calculate BMI</button>
+                </form>
+                <div id="bmi-result-area" class="bmi-result hidden">
+                    <div class="bmi-score" id="bmi-score">0.0</div>
+                    <div class="bmi-category" id="bmi-category">Category</div>
+                    <div class="bmi-meter">
+                        <div class="bmi-indicator" id="bmi-indicator"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Water Tracker -->
+            <div class="water-tracker glass-card">
+                <h2>Water <span class="highlight">Tracker</span></h2>
+                <div class="water-visual">
+                    <div class="water-level" id="water-level"></div>
+                    <span class="water-text"><span id="water-count">0</span> / 8 Glasses</span>
+                </div>
+                <div class="water-controls">
+                    <button id="add-water" class="btn primary-btn"><i class="fas fa-plus"></i> Add Glass</button>
+                    <button id="reset-water" class="btn secondary-btn"><i class="fas fa-undo"></i> Reset</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Workout Challenges -->
+    <section id="challenges" class="challenges-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Workout <span class="highlight">Challenges</span></h2>
+                <p>Push your limits and earn XP to unlock badges.</p>
+                <div class="xp-display">
+                    <i class="fas fa-star"></i> <span id="user-xp">0</span> XP
+                </div>
+            </div>
+
+            <div class="challenge-tabs">
+                <button class="ch-tab active" data-filter="daily">Daily</button>
+                <button class="ch-tab" data-filter="weekly">Weekly</button>
+            </div>
+
+            <div class="challenge-grid" id="challenge-container">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Workout Timer -->
+    <section id="timer" class="timer-section section-padding">
+        <div class="container">
+            <div class="timer-card glass-card">
+                <h2>Workout <span class="highlight">Timer</span></h2>
+                
+                <div class="timer-circle">
+                    <svg viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="45" class="timer-bg"></circle>
+                        <circle cx="50" cy="50" r="45" class="timer-progress" id="timer-progress-svg"></circle>
+                    </svg>
+                    <div class="timer-display" id="timer-display">00:00</div>
+                </div>
+
+                <div class="timer-setup">
+                    <input type="number" id="timer-minutes" value="5" min="0" max="60"> :
+                    <input type="number" id="timer-seconds" value="0" min="0" max="59">
+                </div>
+
+                <div class="timer-controls">
+                    <button id="start-timer" class="btn primary-btn"><i class="fas fa-play"></i> Start</button>
+                    <button id="pause-timer" class="btn secondary-btn"><i class="fas fa-pause"></i> Pause</button>
+                    <button id="reset-timer" class="btn icon-btn"><i class="fas fa-redo"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exercise Library -->
+    <section id="library" class="library-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Exercise <span class="highlight">Library</span></h2>
+                <p>Browse our extensive database of exercises.</p>
+            </div>
+
+            <div class="library-controls">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="exercise-search" placeholder="Search exercises...">
+                </div>
+                <div class="filter-dropdown">
+                    <select id="exercise-filter">
+                        <option value="all">All Muscle Groups</option>
+                        <option value="chest">Chest</option>
+                        <option value="back">Back</option>
+                        <option value="legs">Legs</option>
+                        <option value="core">Core</option>
+                        <option value="arms">Arms</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="exercise-grid" id="exercise-grid">
+                <!-- Populated via JS -->
+                <div class="skeleton-card glass-card"></div>
+                <div class="skeleton-card glass-card"></div>
+                <div class="skeleton-card glass-card"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exercise Detail Modal -->
+    <div class="modal-overlay hidden" id="exercise-modal">
+        <div class="modal-content glass-card exercise-detail">
+            <button class="close-modal" id="close-ex-modal"><i class="fas fa-times"></i></button>
+            <div id="exercise-modal-body">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Nutrition Tracker -->
+    <section id="nutrition" class="nutrition-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nutrition <span class="highlight">Tracker</span></h2>
+                <p>Log your meals and track macros.</p>
+            </div>
+
+            <div class="nutrition-grid">
+                <div class="nutrition-form glass-card">
+                    <h3>Add Meal</h3>
+                    <form id="meal-form">
+                        <div class="input-group">
+                            <input type="text" id="meal-name" placeholder="Meal Name (e.g. Chicken Salad)" required>
+                        </div>
+                        <div class="macro-inputs">
+                            <input type="number" id="meal-cal" placeholder="Kcal" required>
+                            <input type="number" id="meal-protein" placeholder="Protein (g)" required>
+                            <input type="number" id="meal-carbs" placeholder="Carbs (g)" required>
+                            <input type="number" id="meal-fat" placeholder="Fat (g)" required>
+                        </div>
+                        <button type="submit" class="btn primary-btn full-width">Add Meal</button>
+                    </form>
+                </div>
+
+                <div class="nutrition-summary glass-card">
+                    <h3>Daily Summary</h3>
+                    <div class="macro-stats">
+                        <div class="macro-stat">
+                            <span class="label">Calories</span>
+                            <span class="value" id="total-cal">0</span>
+                        </div>
+                        <div class="macro-stat">
+                            <span class="label">Protein</span>
+                            <span class="value" id="total-protein">0g</span>
+                        </div>
+                        <div class="macro-stat">
+                            <span class="label">Carbs</span>
+                            <span class="value" id="total-carbs">0g</span>
+                        </div>
+                        <div class="macro-stat">
+                            <span class="label">Fats</span>
+                            <span class="value" id="total-fats">0g</span>
+                        </div>
+                    </div>
+                    <div class="meal-list" id="meal-list">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fitness Goals -->
+    <section id="goals" class="goals-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Fitness <span class="highlight">Goals</span></h2>
+            </div>
+            
+            <div class="goals-container glass-card">
+                <form id="goal-form" class="goal-form">
+                    <input type="text" id="goal-input" placeholder="Set a new fitness goal..." required>
+                    <button type="submit" class="btn primary-btn">Add</button>
+                </form>
+                <ul class="goal-list" id="goal-list">
+                    <!-- Populated via JS -->
+                </ul>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Image Gallery -->
+    <section class="gallery-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Transformation <span class="highlight">Gallery</span></h2>
+            </div>
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Images generated via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox hidden">
+        <span class="close-lightbox" id="close-lightbox">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <!-- Leaderboard -->
+    <section class="leaderboard-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Top <span class="highlight">Performers</span></h2>
+                <p>Compete with others and climb the ranks.</p>
+            </div>
+            <div class="leaderboard-card glass-card">
+                <div class="lb-header">
+                    <span>Rank</span>
+                    <span>User</span>
+                    <span>XP</span>
+                </div>
+                <ul class="lb-list" id="leaderboard-list">
+                    <!-- Populated via JS -->
+                </ul>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Shop Section -->
+    <section id="shop" class="shop-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Fitness <span class="highlight">Shop</span></h2>
+                <button class="cart-btn icon-btn" id="cart-toggle">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </button>
+            </div>
+            <div class="shop-grid" id="shop-grid">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+        
+        <!-- Shopping Cart Sidebar -->
+        <div class="cart-sidebar hidden" id="cart-sidebar">
+            <div class="cart-header">
+                <h3>Your Cart</h3>
+                <button class="close-modal" id="close-cart"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <!-- Items via JS -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cart-total-price">$0.00</span>
+                </div>
+                <button class="btn primary-btn full-width" id="checkout-btn">Checkout</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact" class="contact-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get in <span class="highlight">Touch</span></h2>
+            </div>
+            <div class="contact-card glass-card">
+                <form id="contact-form">
+                    <div class="input-group">
+                        <input type="text" id="contact-name" placeholder="Your Name" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="contact-email" placeholder="Your Email" required>
+                    </div>
+                    <div class="input-group">
+                        <textarea id="contact-message" placeholder="Your Message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn primary-btn full-width">Send Message <i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h3>FIT<span>LIFE</span></h3>
+                <p>Your ultimate companion for a healthier, stronger you.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="#hero">Home</a>
+                <a href="#challenges">Challenges</a>
+                <a href="#library">Exercises</a>
+                <a href="#shop">Shop</a>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-envelope"></i> support@fitlife.com</p>
+                <p><i class="fas fa-phone"></i> +1 234 567 8900</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 FitLife Web App. All Rights Reserved. Built with Vanilla JS.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="fab-btn hidden" id="back-to-top" aria-label="Back to Top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Main Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
